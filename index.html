@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanks for Booking - Prime Acquisitions Group</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero .stat {
+            color: #FFB800;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .hero .range {
+            color: #aaa;
+            font-size: 1em;
+        }
+        
+        /* Who We Are */
+        .about {
+            padding: 60px 20px;
+            border-bottom: 1px solid #222;
+        }
+        
+        .about h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #FFB800;
+        }
+        
+        .about p {
+            color: #ccc;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Options Section */
+        .options {
+            padding: 60px 20px;
+            background: #0a0a0a;
+        }
+        
+        .options h2 {
+            font-size: 2em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #FFB800;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .option-card {
+            background: #111;
+            border: 2px solid #222;
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 184, 0, 0.3);
+            border-color: #FFB800;
+        }
+        
+        .option-number {
+            display: inline-block;
+            background: #FFB800;
+            color: #000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .option-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #FFB800;
+        }
+        
+        .option-card p {
+            color: #aaa;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        
+        .option-card ul {
+            list-style: disc;
+            color: #aaa;
+        }
+        
+        .option-card ul li {
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+        
+        .perfect-for {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+        }
+        
+        .perfect-for strong {
+            color: #FFB800;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .cta-response {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: #FFB800;
+            color: #000;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        /* Questions Section */
+        .questions {
+            padding: 60px 20px;
+            border-bottom: 1px solid #222;
+        }
+        
+        .questions h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #FFB800;
+        }
+        
+        .questions ul {
+            max-width: 800px;
+            margin: 0 auto;
+            list-style: none;
+        }
+        
+        .questions li {
+            color: #ccc;
+            padding: 12px 0 12px 30px;
+            position: relative;
+            font-size: 1.05em;
+        }
+        
+        .questions li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #FFB800;
+            font-weight: bold;
+        }
+        
+        /* On Our Call */
+        .on-call {
+            padding: 60px 20px;
+            background: #0a0a0a;
+        }
+        
+        .on-call h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #FFB800;
+        }
+        
+        .on-call ul {
+            max-width: 800px;
+            margin: 0 auto;
+            list-style: none;
+        }
+        
+        .on-call li {
+            color: #ccc;
+            padding: 12px 0 12px 30px;
+            position: relative;
+            font-size: 1.05em;
+        }
+        
+        .on-call li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #FFB800;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        /* Deals Sections */
+        .deals {
+            padding: 60px 20px;
+            border-bottom: 1px solid #222;
+        }
+        
+        .deals h2 {
+            font-size: 2em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #FFB800;
+        }
+        
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .deal-card {
+            background: #111;
+            border: 2px solid #222;
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .deal-card:hover {
+            transform: translateY(-3px);
+            border-color: #FFB800;
+            box-shadow: 0 5px 20px rgba(255, 184, 0, 0.2);
+        }
+        
+        .deal-type {
+            color: #FFB800;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .deal-price {
+            font-size: 2em;
+            font-weight: bold;
+            color: #FFB800;
+            margin-bottom: 15px;
+        }
+        
+        .deal-details {
+            color: #aaa;
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+        
+        .deal-quote {
+            color: #888;
+            font-style: italic;
+            font-size: 0.9em;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #222;
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 40px 20px;
+            text-align: center;
+            background: #0a0a0a;
+        }
+        
+        .footer a {
+            color: #FFB800;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+        
+        .footer a:hover {
+            opacity: 0.8;
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .about h2, .options h2, .questions h2, .on-call h2, .deals h2 {
+                font-size: 1.5em;
+            }
+            
+            .options-grid, .deals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Thanks for Booking Your Call</h1>
+            <p class="stat">Let's make sure we're aligned on how we can help you. This will take 2 minutes and ensure our call is laser-focused on YOUR needs.</p>
+        </div>
+    </section>
+
+    <!-- Who We Are -->
+    <section class="about">
+        <div class="container">
+            <h2>Who We Are</h2>
+            <p>Prime Acquisitions Group is an M&A firm that helps people find, analyze, and close business acquisitions using AI-powered systems and a network of 2,200+ active investors.</p>
+            <p>We've closed deals ranging from $100K to $30M across SaaS, agencies, e-commerce, med spas, dental practices, IT companies, and more.</p>
+            <p style="color: #FFB800; font-weight: 600; margin-top: 30px;">We currently do 5-6 deals ourselves per month, and review 20-30 off-market deals weekly with AI</p>
+            <p style="color: #FFB800; font-weight: 600;">Deal Range: $100K - $30M</p>
+        </div>
+    </section>
+
+    <!-- Options Section -->
+    <section class="options">
+        <div class="container">
+            <h2>What Explains You Best?</h2>
+            <p style="text-align: center; color: #fff; font-size: 1.5em; font-weight: bold; margin-top: -20px; margin-bottom: 40px;">Reply 1-5</p>
+            
+            <div class="options-grid">
+                <!-- Option 1 -->
+                <div class="option-card">
+                    <div class="option-number">1</div>
+                    <h3>I Want More Deal Flow</h3>
+                    <p>12-month program with AI systems, LinkedIn automation, weekly execution rooms, and complete deal-making training.</p>
+                    <div class="perfect-for">
+                        <strong>Perfect for:</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Brokers</li>
+                            <li>Looking to acquire for myself</li>
+                            <li>Needing more consistent deal flow</li>
+                        </ul>
+                        <p style="margin-top: 15px;">Get AI systems having seller conversations while you sleep. Our platform automates deal sourcing so you can focus on closing.</p>
+                    </div>
+                </div>
+
+                <!-- Option 2 -->
+                <div class="option-card">
+                    <div class="option-number">2</div>
+                    <h3>I Want You to Find Deals For Me</h3>
+                    <p>Done-for-you deal sourcing. We put experienced hunters on your team and handle all outreach at scale.</p>
+                    <p style="color: #aaa; font-style: italic; margin-top: 15px;">This is for serious acquirers who need a dedicated team running acquisition campaigns on their behalf. Think of it as having your own in-house M&A sourcing department without the overhead.</p>
+                    <div class="perfect-for">
+                        <strong>Perfect if:</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Private equity firms</li>
+                            <li>Looking to acquire 6+ companies in the next 12 months</li>
+                            <li>Bigger investment firms or family offices</li>
+                            <li>You have capital ready but need quality deal flow</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Option 3 -->
+                <div class="option-card">
+                    <div class="option-number">3</div>
+                    <h3>I Need Help Financing and Finding Deals</h3>
+                    <p>SBA acquisition support. Structure deals with as little as 10% down using SBA 7(a) loans.</p>
+                    <div class="perfect-for">
+                        <strong>Perfect if:</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>You're acquiring 2-3 companies in 4-6 months</li>
+                            <li>Want help with acquisitions and finding the right deals</li>
+                            <li>Need financing guidance (SBA, seller notes, creative structures)</li>
+                            <li>You're a first-time buyer or transitioning executive</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>Includes:</strong> Finding companies, LOIs, contracts, acquisition done-for-you</p>
+                        <p><strong>Goal:</strong> Get money back on first close to continue acquiring</p>
+                    </div>
+                </div>
+
+                <!-- Option 4 -->
+                <div class="option-card">
+                    <div class="option-number">4</div>
+                    <h3>I Want to Partner and Bring You Deals</h3>
+                    <p>Source sellers with our AI system, PAG handles execution. Learn the whole process, join on deals. Get access to our 2K+ buyer network.</p>
+                    <div class="perfect-for">
+                        <strong>Perfect for:</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Getting started in M&A</li>
+                            <li>Building capital</li>
+                            <li>Focusing on finding sellers</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #FFB800; font-weight: 600;">Commission: 30% on closed deals (You bring deals, we handle the rest)</p>
+                    </div>
+                </div>
+
+                <!-- Option 5 -->
+                <div class="option-card">
+                    <div class="option-number">5</div>
+                    <h3>I Want to See What's For Sale</h3>
+                    <p>Browse our current inventory of 40-50 businesses. $500K-$10M range. Agencies, med spas, IT, ecomm, SaaS.</p>
+                    <div class="perfect-for">
+                        <strong>Reply these questions before the call:</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Company type?</li>
+                            <li>How many?</li>
+                            <li>Price range?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Deals For Sale -->
+    <section class="deals">
+        <div class="container">
+            <h2>Some of Our Deals For Sale (Off-Market)</h2>
+            <div class="deals-grid">
+                
+                <div class="deal-card">
+                    <div class="deal-type">Digital Marketing Agency</div>
+                    <div class="deal-price">$29M</div>
+                    <div class="deal-details">
+                        <strong>$6.5M TTM Net Profit</strong><br>
+                        Asking 4.5x Net<br>
+                        Global agency, 200+ team, 14 years
+                    </div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">Digital Marketing Agency</div>
+                    <div class="deal-price">$5M</div>
+                    <div class="deal-details">
+                        <strong>$1.2M Revenue | $1.1M Profit</strong><br>
+                        Email & GTM campaigns<br>
+                        Contractor-based team, minimal owner involvement
+                    </div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">Med Spa Equipment</div>
+                    <div class="deal-price">$1.5M</div>
+                    <div class="deal-details">
+                        <strong>$1.7M Revenue | $502K Owner Earnings</strong><br>
+                        Wholesale med spa equipment<br>
+                        15+ years, distributor network, 10-13 trade shows/year
+                    </div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">Ecommerce + Premium Domain</div>
+                    <div class="deal-price">$6.5M</div>
+                    <div class="deal-details">
+                        <strong>$3.5M Revenue | $1.18M EBITDA</strong><br>
+                        Watches.com domain + Shopify store<br>
+                        89K monthly visitors, strong SEO authority
+                    </div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">SaaS (Social Growth)</div>
+                    <div class="deal-price">$2M</div>
+                    <div class="deal-details">
+                        <strong>$586K Revenue | $454K Profit</strong><br>
+                        Instagram growth automation<br>
+                        77% margin, fully automated, scalable
+                    </div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">IT Services / MSP</div>
+                    <div class="deal-price">~$2.5M</div>
+                    <div class="deal-details">
+                        <strong>$2-3M Revenue | Six-figure+ EBITDA</strong><br>
+                        Full-service IT consulting & managed services<br>
+                        10+ years, enterprise clients, recurring contracts
+                    </div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">Dental Practice</div>
+                    <div class="deal-price">~$1.2M</div>
+                    <div class="deal-details">
+                        <strong>$1.32M Revenue | $347K Net Income</strong><br>
+                        Cañon City, Colorado<br>
+                        General dentistry, fully staffed, real estate available
+                    </div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">VR/EdTech SaaS</div>
+                    <div class="deal-price">$2M</div>
+                    <div class="deal-details">
+                        <strong>$586K Revenue | $454K Profit</strong><br>
+                        VR training platform (forklift, industrial)<br>
+                        77% margin, hybrid SaaS + hardware model
+                    </div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">Facebook Lead Gen SaaS</div>
+                    <div class="deal-price">~$2M</div>
+                    <div class="deal-details">
+                        <strong>$500K+ Revenue | High six-figure SDE</strong><br>
+                        Automation platform for coaches/service businesses<br>
+                        70%+ margin, ~10 hours/week owner time
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Questions Section -->
+    <section class="questions">
+        <div class="container">
+            <h2>Questions to Think About Before Our Call</h2>
+            <ul>
+                <li>What's your target deal size range?</li>
+                <li>What sectors or industries interest you most?</li>
+                <li>Do you have capital ready or need financing?</li>
+                <li>What's your timeline: acquiring now or in 6-12 months?</li>
+                <li>Do you want to DIY or have us do it for you?</li>
+                <li>Want to become a partner and make commissions?</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Past Deals We Closed -->
+    <section class="deals">
+        <div class="container">
+            <h2>Past Deals We Closed</h2>
+            <div class="deals-grid">
+                
+                <div class="deal-card">
+                    <div class="deal-type">SAAS PLATFORM (FLIP)</div>
+                    <div class="deal-price">$145,000</div>
+                    <div class="deal-quote">"AI agents found the deal, ran comps, and drafted the LOI. Closed in sixty three days."</div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">BEAUTY ECOMMERCE (FLIP)</div>
+                    <div class="deal-price">$54,000</div>
+                    <div class="deal-quote">"Diligence agent pulled financials in minutes. Buyer network closed it fast."</div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">HOME SUPPLIES (BUY)</div>
+                    <div class="deal-price">$89,000</div>
+                    <div class="deal-quote">"From sourcing to close in fifty five days. Pro plan paid for itself three times over."</div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">DENTAL PRACTICE (BUY)</div>
+                    <div class="deal-price">$2.1M</div>
+                    <div class="deal-quote">"Sourcing agent identified it, buyer network had three offers in forty eight hours. Structured with 40% down and 60% seller financing over 5 years."</div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">DTC BRAND (BUY)</div>
+                    <div class="deal-price">$3.3M</div>
+                    <div class="deal-quote">"Negotiation agent helped structure with 30% down, 50% seller carry at 6% over 7 years, and 20% earn-out. Done in fifty two days."</div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">ONLINE SERVICE (FLIP)</div>
+                    <div class="deal-price">$41,000</div>
+                    <div class="deal-quote">"First deal using Sprint. Got my full refund and still walked away with profit."</div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">SAAS PLATFORM (BUY)</div>
+                    <div class="deal-price">$220,000</div>
+                    <div class="deal-quote">"Bought at 1x revenue. AI diligence caught issues that got us a better multiple. Incredible value."</div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">ECOMMERCE BRAND (BUY)</div>
+                    <div class="deal-price">$185,000</div>
+                    <div class="deal-quote">"Structured with 50% down, 30% seller carry, 20% earn out. Negotiation agent made it happen."</div>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-type">MED SPA (BUY)</div>
+                    <div class="deal-price">$195,000</div>
+                    <div class="deal-quote">"Closed at 1.5x with all equipment included. Diligence prep made the complex deal simple."</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+        <div class="container">
+            <p><a href="https://primeacquisitionsgroup.com" target="_blank">Want to check out our company? See primeacquisitionsgroup.com</a></p>
+            <p>This information is confidential and for qualified buyers only.</p>
+        </div>
+    </section>
+
+</body>
+</html>
